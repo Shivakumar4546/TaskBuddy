@@ -1,0 +1,693 @@
+/* =====================================================
+   TASK BUDDY
+   Unique Midnight Productivity UI
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* -------------------- RESET -------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: #f8fafc;
+
+    background:
+        radial-gradient(circle at 10% 10%, rgba(124, 58, 237, 0.25), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(6, 182, 212, 0.18), transparent 28%),
+        radial-gradient(circle at 50% 100%, rgba(236, 72, 153, 0.15), transparent 30%),
+        #080b18;
+
+    padding: 50px 20px;
+}
+
+/* subtle background grid */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+
+    background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+
+    background-size: 40px 40px;
+}
+
+/* -------------------- MAIN CONTAINER -------------------- */
+
+#root {
+    width: 100%;
+}
+
+#root > div {
+    position: relative;
+
+    width: 100%;
+    max-width: 900px;
+
+    margin: auto;
+    padding: 45px;
+
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 30px;
+
+    background: rgba(15, 23, 42, 0.78);
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,0.45),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* glowing border */
+
+#root > div::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+
+    border-radius: 30px;
+
+    background: linear-gradient(
+        120deg,
+        rgba(139,92,246,0.5),
+        transparent 35%,
+        transparent 65%,
+        rgba(6,182,212,0.4)
+    );
+
+    z-index: -1;
+    opacity: 0.5;
+}
+
+/* -------------------- HEADER -------------------- */
+
+h1 {
+    text-align: center;
+
+    font-size: 48px;
+    font-weight: 800;
+
+    letter-spacing: -2px;
+
+    margin-bottom: 8px;
+
+    background: linear-gradient(
+        90deg,
+        #a78bfa,
+        #22d3ee,
+        #f472b6
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h4 {
+    text-align: center;
+
+    margin-bottom: 38px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    color: #94a3b8;
+}
+
+h4 i {
+    color: #64748b;
+}
+
+/* -------------------- TASK FORM -------------------- */
+
+.task-form {
+    padding: 24px;
+
+    border-radius: 22px;
+
+    background: rgba(30, 41, 59, 0.65);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+
+    margin-bottom: 30px;
+}
+
+/* Input row */
+
+#inp {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#inp input {
+    flex: 1;
+
+    height: 52px;
+
+    padding: 0 18px;
+
+    border: 1px solid #334155;
+    border-radius: 14px;
+
+    outline: none;
+
+    background: #0f172a;
+    color: #f8fafc;
+
+    font-size: 14px;
+
+    transition: 0.3s ease;
+}
+
+#inp input::placeholder {
+    color: #64748b;
+}
+
+#inp input:focus {
+    border-color: #8b5cf6;
+
+    box-shadow:
+        0 0 0 4px rgba(139,92,246,0.12),
+        0 0 25px rgba(139,92,246,0.15);
+}
+
+/* Add Task */
+
+#inp button {
+    height: 52px;
+
+    padding: 0 22px;
+
+    border: none;
+    border-radius: 14px;
+
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #8b5cf6
+    );
+
+    box-shadow:
+        0 8px 20px rgba(124,58,237,0.25);
+
+    transition: all 0.3s ease;
+}
+
+#inp button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 30px rgba(124,58,237,0.45);
+}
+
+#inp button:active {
+    transform: scale(0.97);
+}
+
+/* Hide preview heading */
+
+#inp h1 {
+    display: none;
+}
+
+/* -------------------- SELECT BOXES -------------------- */
+
+#btns {
+    display: flex;
+    gap: 12px;
+
+    margin-top: 14px;
+}
+
+#btns select {
+    flex: 1;
+
+    height: 45px;
+
+    padding: 0 14px;
+
+    border-radius: 12px;
+
+    border: 1px solid #334155;
+
+    background: #111827;
+
+    color: #cbd5e1;
+
+    outline: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+#btns select:hover {
+    border-color: #8b5cf6;
+}
+
+#btns select:focus {
+    border-color: #22d3ee;
+
+    box-shadow:
+        0 0 0 3px rgba(34,211,238,0.1);
+}
+
+/* -------------------- TASK LIST -------------------- */
+
+.task-list {
+    list-style: none;
+
+    padding: 0;
+    margin: 0 0 30px;
+}
+
+/* Task card */
+
+.task-list li {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 20px 22px;
+
+    margin-bottom: 14px;
+
+    border-radius: 18px;
+
+    background: rgba(30,41,59,0.65);
+
+    border: 1px solid rgba(255,255,255,0.07);
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.18);
+
+    overflow: hidden;
+
+    transition: all 0.3s ease;
+
+    animation: taskAppear 0.4s ease;
+}
+
+/* Neon line on left */
+
+.task-list li::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 4px;
+
+    background: linear-gradient(
+        180deg,
+        #8b5cf6,
+        #22d3ee
+    );
+}
+
+.task-list li:hover {
+    transform: translateX(5px);
+
+    border-color: rgba(139,92,246,0.35);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,0.3),
+        0 0 25px rgba(139,92,246,0.08);
+}
+
+/* Task information */
+
+.task-list li > div:first-child {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    text-align: left;
+
+    min-width: 0;
+}
+
+.task-list li span {
+    color: #f8fafc;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    word-break: break-word;
+}
+
+.task-list li small {
+    width: fit-content;
+
+    padding: 4px 9px;
+
+    border-radius: 20px;
+
+    background: rgba(139,92,246,0.12);
+
+    border: 1px solid rgba(139,92,246,0.2);
+
+    color: #a78bfa;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+}
+
+/* -------------------- TASK BUTTONS -------------------- */
+
+.task-list li > div:last-child {
+    display: flex;
+
+    gap: 8px;
+
+    flex-shrink: 0;
+}
+
+.task-list li button {
+    padding: 9px 14px;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+/* Complete */
+
+.task-list li button:first-child {
+    border: 1px solid rgba(34,197,94,0.2);
+
+    background: rgba(34,197,94,0.1);
+
+    color: #4ade80;
+}
+
+.task-list li button:first-child:hover {
+    background: #22c55e;
+    color: white;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 20px rgba(34,197,94,0.25);
+}
+
+/* Delete */
+
+.task-list li button:last-child {
+    border: 1px solid rgba(248,113,113,0.2);
+
+    background: rgba(248,113,113,0.08);
+
+    color: #f87171;
+}
+
+.task-list li button:last-child:hover {
+    background: #ef4444;
+    color: white;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 20px rgba(239,68,68,0.25);
+}
+
+/* -------------------- PROGRESS TRACKER -------------------- */
+
+.progress-tracker {
+    margin-top: 25px;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(124,58,237,0.12),
+            rgba(6,182,212,0.08)
+        );
+
+    border: 1px solid rgba(139,92,246,0.18);
+
+    text-align: center;
+}
+
+.progress-tracker p {
+    margin-bottom: 14px;
+
+    color: #c4b5fd;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Progress background */
+
+.progress-bar {
+    width: 100%;
+
+    height: 13px;
+
+    padding: 2px;
+
+    border-radius: 20px;
+
+    background: #1e293b;
+
+    overflow: hidden;
+
+    box-shadow:
+        inset 0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* Progress */
+
+.progress {
+    height: 100%;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        90deg,
+        #7c3aed,
+        #22d3ee
+    );
+
+    box-shadow:
+        0 0 15px rgba(34,211,238,0.45);
+
+    transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* -------------------- CLEAR ALL -------------------- */
+
+.clear-btn {
+    display: block;
+
+    margin: 22px auto 0;
+
+    padding: 12px 22px;
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(248,113,113,0.2);
+
+    background: rgba(239,68,68,0.08);
+
+    color: #f87171;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.clear-btn:hover {
+    background: #ef4444;
+
+    color: white;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 25px rgba(239,68,68,0.3);
+}
+
+/* -------------------- EMPTY TASK LIST -------------------- */
+
+.task-list:empty::after {
+    content: "✨ Your workspace is ready — add your first task";
+
+    display: block;
+
+    padding: 35px 20px;
+
+    text-align: center;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    border: 1px dashed #334155;
+
+    border-radius: 18px;
+}
+
+/* -------------------- ANIMATION -------------------- */
+
+@keyframes taskAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* -------------------- MOBILE -------------------- */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    #root > div {
+        padding: 28px 18px;
+
+        border-radius: 22px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+
+    h4 {
+        font-size: 11px;
+        margin-bottom: 28px;
+    }
+
+    .task-form {
+        padding: 18px;
+    }
+
+    #inp {
+        flex-direction: column;
+    }
+
+    #inp input {
+        width: 100%;
+    }
+
+    #inp span {
+        width: 100%;
+    }
+
+    #inp button {
+        width: 100%;
+    }
+
+    #btns {
+        flex-direction: column;
+    }
+
+    #btns select {
+        width: 100%;
+    }
+
+    .task-list li {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .task-list li > div:last-child {
+        width: 100%;
+    }
+
+    .task-list li button {
+        flex: 1;
+    }
+}
+
+/* -------------------- SMALL MOBILE -------------------- */
+
+@media (max-width: 400px) {
+
+    body {
+        padding: 12px 8px;
+    }
+
+    #root > div {
+        padding: 24px 14px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .task-list li {
+        padding: 17px;
+    }
+
+    .progress-tracker {
+        padding: 20px;
+    }
+}
